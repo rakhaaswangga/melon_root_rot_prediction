@@ -28,6 +28,38 @@ Risk classes:
 - `High`
 - `Very High`
 
+## Dataset Summary
+
+The project uses a tabular dataset with 2,700 samples and three input features:
+
+- `pH`
+- `EC`
+- `Humidity`
+
+The target is the melon root rot risk level, represented by five classes: `Safe`, `Low`, `Medium`, `High`, and `Very High`.
+
+The dataset is divided into:
+
+| Subset | Samples | Proportion |
+|---|---:|---:|
+| Training Set | 2,160 | 80% |
+| Testing Set | 540 | 20% |
+| Total | 2,700 | 100% |
+
+The class distribution is preserved in the split. The Training Set is used for model development. For the baseline experiment, it is further divided into 1,728 training samples and 432 validation samples. For model comparison, 5-fold stratified cross-validation is applied to the Training Set. The Testing Set is reserved for final evaluation.
+
+Class counts in the full dataset are:
+
+| Class | Samples |
+|---|---:|
+| Safe | 100 |
+| Low | 300 |
+| Medium | 500 |
+| High | 900 |
+| Very High | 900 |
+
+This dataset contains current soil-condition measurements and does not include timestamps or future labels. Therefore, the model predicts the risk level at the time of measurement, not the risk three days ahead.
+
 ## Local project files
 
 To run the notebooks, place the private files locally using this structure:

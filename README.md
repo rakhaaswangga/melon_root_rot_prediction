@@ -1,14 +1,26 @@
 # Melon Root Rot Prediction
 
-A machine learning project for predicting the root rot risk level of melon plants based on soil conditions.
+A machine learning project for classifying melon root rot risk from soil measurements.
 
-## Features
+## What is included
+
+This public repository contains:
+
+- Data cleaning script in `preprocessing/cleaning.py`
+- Training and evaluation notebooks in `notebooks/`
+- Interactive prediction notebook in `notebooks/prediction_demo.ipynb`
+- Python dependencies in `requirements.txt`
+
+The dataset and trained model are not included because the dataset is a private PBL project resource.
+
+## Features and risk classes
+The model uses:
 
 - `pH`
 - `EC`
 - `Humidity`
 
-## Risk Classes
+Risk classes:
 
 - `Safe`
 - `Low`
@@ -16,62 +28,67 @@ A machine learning project for predicting the root rot risk level of melon plant
 - `High`
 - `Very High`
 
-## Project Structure
+## Local project files
+
+To run the notebooks, place the private files locally using this structure:
 
 ```text
 melon_root/
 ├── data/
-│   ├── raw/          # Original dataset
-│   ├── processed/    # Cleaned data
-│   └── dataset/      # Encoded and split dataset
-├── models/           # Trained models
-├── notebooks/        # Analysis and training notebooks
-├── preprocessing/    # Data cleaning scripts
-└── README.md
+│   ├── raw/
+│   ├── processed/
+│   └── dataset/
+│       └── Melon Root Rot Dataset.xlsx
+└── models/
+    └── final_model_melon_root.pkl
 ```
 
-## Environment
+These folders are excluded from the public repository by `.gitignore`.
 
-Activate the virtual environment:
+## Setup
+
+Clone the repository and enter the project folder:
 
 ```bash
+git clone git@github.com:rakhaaswangga/melon_root_rot_prediction.git
+cd melon_root_rot_prediction
+```
+
+Create and activate a virtual environment:
+
+```bash
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-If the required packages are not installed:
+Install the required packages:
 
 ```bash
-python -m pip install pandas openpyxl scikit-learn matplotlib seaborn joblib jupyter ipykernel
+python -m pip install -r requirements.txt
 ```
 
-## Notebook Workflow
+Open the project in VS Code and select the `.venv` Python kernel.
+
+## Notebook workflow
+
+Run the notebooks in this order:
 
 1. `root_prediction.ipynb` — Random Forest baseline.
-2. `model_comparison.ipynb` — comparison of several machine learning models.
-3. `final_eval.ipynb` — final evaluation on the Testing Set.
-4. `prediction_demo.ipynb` — interactive prediction using user input.
+2. `model_comparison.ipynb` — comparison of Logistic Regression, SVM, ANN/MLP, and Random Forest.
+3. `final_eval.ipynb` — trains the final Random Forest on the full Training Set and evaluates it on the Testing Set.
+4. `prediction_demo.ipynb` — predicts a risk level from user-entered `pH`, `EC`, and `Humidity` values.
 
-Run the notebooks from the project root or select this kernel:
-
-```text
-/home/khae/Documents/melon_root/.venv/bin/python
-```
-
-## Final Model
-
-The final model uses `RandomForestClassifier` and is saved at:
+The `final_eval.ipynb` notebook creates the local model file:
 
 ```text
 models/final_model_melon_root.pkl
 ```
 
-The model receives `pH`, `EC`, and `Humidity` values and predicts the risk level at the time of measurement.
+The `prediction_demo.ipynb` notebook requires this local model file.
 
-This model is not designed to predict risk three days ahead. Three-day forecasting requires historical timestamped data and a future risk target.
+## Model comparison result
 
-## Model Comparison Summary
-
-Models were compared using 5-fold stratified cross-validation on the Training Set. Macro F1 was used as the main metric because the classes are imbalanced.
+Models were compared using 5-fold stratified cross-validation. Macro F1 was used as the main metric because the classes are imbalanced.
 
 | Model | Mean Accuracy | Mean Macro F1 |
 |---|---:|---:|
@@ -80,10 +97,10 @@ Models were compared using 5-fold stratified cross-validation on the Training Se
 | SVM | 0.8157 | 0.7926 |
 | Logistic Regression | 0.4370 | 0.3754 |
 
-Random Forest was selected as the baseline and final model because it achieved the highest mean Macro F1 and remained stable across the cross-validation folds. On the separate Testing Set, it achieved an accuracy of 0.9556 and a Macro F1 score of 0.9679.
+Random Forest was selected as the final model. On the separate Testing Set, it achieved an accuracy of 0.9556 and a Macro F1 score of 0.9679.
 
-These results describe performance on the current dataset, which is based on pH, EC, and humidity conditions. Performance on new field data may be different.
+## Scope and limitation
 
-## Dataset Note
+The model predicts the risk level at the time of measurement using current `pH`, `EC`, and `Humidity` values. It does not predict the risk three days ahead. Three-day forecasting would require timestamped historical measurements and future risk labels.
 
-The dataset is used for the PBL project and must not be redistributed without permission from its owner.
+The reported scores describe performance on the current dataset. Results on new field data may be different.
